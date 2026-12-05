@@ -188,12 +188,21 @@ html.js.is-ready .hero-anim{opacity:1;transform:none}
 @media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:3rem}}
 .eyebrow{display:inline-flex;align-items:center;gap:.7rem;margin-bottom:1.25rem;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
 .eyebrow::before{content:'';width:26px;height:1.5px;background:var(--gold)}
-.hero-title{font-weight:800;font-size:clamp(3rem,9vw,6.2rem);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;color:#fff}
+.hero-title{font-weight:800;font-size:clamp(2.1rem,5.4vw,4.1rem);line-height:1.1;letter-spacing:-.025em;color:#fff}
 .hero-title span{display:block}
-/* Hero typing intro: the not-yet-typed text keeps its space, so nothing shifts while it types */
-tw-g{visibility:hidden}
-tw-c{display:inline-block;width:0;height:.9em;border-left:.075em solid var(--gold2);margin-right:-.075em;vertical-align:-.06em;animation:twb .75s steps(1) infinite}
-@keyframes twb{50%{opacity:0}}
+/* "Welcome" gets a small gold sparkle (premium-portfolio cue) instead of the plain line */
+.hero-text .eyebrow{gap:.6rem}
+.hero-text .eyebrow::before{width:.95rem;height:.95rem;background:var(--gold2);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
+/* the headline is one line that types "I’m Abdo Elaraby", erases it, types "Video Editor", and repeats */
+/* animated version: "✦ Welcome, " stays, the text after it types, erases and changes — all on a single line */
+.hero-title.is-inline{font-size:clamp(1.2rem,5.9vw,2.4rem);line-height:1.25;white-space:nowrap}
+.hero-title.is-inline span{display:inline}
+.ht-pre{font-weight:600;color:var(--gold2)}
+.ht-pre::before{content:'';display:inline-block;width:.5em;height:.5em;margin-right:.5em;background:var(--gold2);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);vertical-align:.06em}
+.ht-cycle{color:var(--gold2)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+/* tagline, bio and buttons fade in (no movement), one after another, once the headline has typed */
+.js #hero-tag.hero-anim,.js #hero-bio.hero-anim,.js .hero-cta.hero-anim{transform:none;transition:opacity 1.1s ease var(--d,0s)}
 .hero-tag{max-width:24ch;margin-top:1.1rem;font-size:clamp(1.2rem,2.6vw,1.65rem);font-weight:500;line-height:1.35;color:var(--cr)}
 .hero-bio{max-width:52ch;margin-top:1rem;color:var(--mu);font-size:clamp(.95rem,1.8vw,1.05rem)}
 .tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
@@ -511,11 +520,11 @@ tw-c{display:inline-block;width:0;height:.9em;border-left:.075em solid var(--gol
 <section class="hero" id="hero" aria-label="Introduction">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p id="hero-eyebrow" class="eyebrow hero-anim" style="--d:.05s">Video Editor</p>
-      <h1 id="hero-title" class="hero-title hero-anim" style="--d:.15s"><span>Abdo</span><span>Elaraby</span></h1>
-      <p id="hero-tag" class="hero-tag hero-anim" style="--d:.25s">I turn raw footage into high-retention videos.</p>
-      <p id="hero-bio" class="hero-bio hero-anim" style="--d:.35s">A Video Editor with +4 years of experience.<br>Worked with +30 clients and edited +700 videos.<br>Helping brands &amp; creators stand out through video.</p>
-      <div class="hero-cta hero-anim" style="--d:.5s">
+      <p id="hero-eyebrow" class="eyebrow hero-anim" style="--d:.05s">Welcome</p>
+      <h1 id="hero-title" class="hero-title hero-anim" style="--d:.1s"><span>I’m Abdo Elaraby</span><span>Video Editor</span></h1>
+      <p id="hero-tag" class="hero-tag hero-anim" style="--d:1.05s">I turn raw footage into high-retention videos.</p>
+      <p id="hero-bio" class="hero-bio hero-anim" style="--d:1.2s">A Video Editor with +4 years of experience.<br>Worked with +30 clients and edited +700 videos.<br>Helping brands &amp; creators stand out through video.</p>
+      <div class="hero-cta hero-anim" style="--d:1.35s">
         <a class="btn btn-primary" href="#contact"><span>Contact me</span></a>
         <a class="btn btn-ghost" href="#work"><span>View Work</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-d"/></svg></a>
       </div>
@@ -682,8 +691,8 @@ window.AE_CONFIG = {
 window.AE_DEFAULT_CONTENT = {
   "profile": {
     "name": "Abdo Elaraby",
-    "eyebrow": "Video Editor",
-    "headline": ["Abdo", "Elaraby"],
+    "eyebrow": "Welcome",
+    "headline": ["I’m Abdo Elaraby", "Video Editor"],
     "tagline": "I turn raw footage into high-retention videos.",
     "bio": "A Video Editor with +4 years of experience.\nWorked with +30 clients and edited +700 videos.\nHelping brands & creators stand out through video.",
     "photo_url": "",
@@ -974,7 +983,7 @@ function applyProfileAndSettings() {
   /* Hero */
   setText('#hero-eyebrow', p.eyebrow);
   const title = $('#hero-title');
-  if (title) title.innerHTML = (p.headline || ['Abdo', 'Elaraby']).map(x => `<span>${esc(x)}</span>`).join('');
+  if (title) title.innerHTML = (p.headline || ['I’m Abdo Elaraby', 'Video Editor']).map(x => `<span>${esc(x)}</span>`).join('');
   setText('#hero-tag', p.tagline);
 
   /* Bio: every new line in the dashboard becomes its own line on the site */
@@ -1160,57 +1169,7 @@ function setupMarquees() {
 }
 
 
-/* ═══════════════════════════════════════════
-   HERO TYPING — name, tagline and bio type themselves in about 2.5 seconds.
-   Text only (no libraries, no images): a few DOM writes per frame. The hidden, not-yet-typed
-   part keeps its place so the layout never jumps, and the DOM is restored to plain text afterwards.
-═══════════════════════════════════════════ */
-function prepareTyping() {
-  const noop = { start() {} };
-  if (reduceMotion) return noop;
-  const plan = [['#hero-title', 55], ['#hero-tag', 17], ['#hero-bio', 7]];   /* ms per character */
-  const segs = [];
-  let at = 0;
-  plan.forEach(([sel, per]) => {
-    const root = $(sel); if (!root) return;
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
-    while (w.nextNode()) if (w.currentNode.data.trim()) nodes.push(w.currentNode);
-    nodes.forEach(node => {
-      const full = node.data, ghost = document.createElement('tw-g');
-      ghost.textContent = full; node.data = ''; node.after(ghost);
-      const dur = Math.max(120, full.length * per);
-      segs.push({ node, ghost, full, start: at, dur, n: 0 });
-      at += dur;
-    });
-    at += 90;                                          /* a short beat between name, tagline and bio */
-  });
-  if (!segs.length) return noop;
-  const caret = document.createElement('tw-c');
-  const end = at + 600;
-
-  return { start() {
-    const t0 = performance.now() + 120;
-    (function tick(now) {
-      const t = now - t0;
-      let cur = null;
-      for (const sg of segs) {
-        const n = t <= sg.start ? 0 : t >= sg.start + sg.dur ? sg.full.length : Math.floor((t - sg.start) / sg.dur * sg.full.length) + 1;
-        if (n !== sg.n) { sg.n = n; sg.node.data = sg.full.slice(0, n); sg.ghost.textContent = sg.full.slice(n); }
-        if (n > 0) cur = sg;
-      }
-      if (t >= end) {                                  /* done: put the plain text back, no helper elements left */
-        caret.remove();
-        segs.forEach(sg => { sg.node.data = sg.full; sg.ghost.remove(); });
-        return;
-      }
-      if (cur && caret.previousSibling !== cur.node) cur.node.after(caret);
-      requestAnimationFrame(tick);
-    })(performance.now());
-  } };
-}
-
-
-/* Behind the Edit: Instagram reels, opened in the player only when tapped (nothing from Instagram loads before that) */
+/* Behind the Edit: videos open in the player only when tapped (nothing from YouTube / Instagram / Facebook loads before that) */
 function igCode(url) {
   const m = String(url || '').match(/instagram\.com\/(?:[^\/?#]+\/)?(?:reels?|p|tv)\/([A-Za-z0-9_-]+)/);
   return m ? m[1] : '';
@@ -1218,10 +1177,10 @@ function igCode(url) {
 /* Works out which platform a link belongs to: YouTube, Instagram or Facebook */
 function mediaOf(url) {
   const u = String(url || '').trim();
-  let m = u.match(/(?:youtube\.com\/(?:shorts\/|watch\?(?:[^#]*&)?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-  if (m) return { type: 'youtube', id: m[1], label: 'YouTube Short' };
-  if (igCode(u)) return { type: 'instagram', id: igCode(u), label: 'Instagram Reel' };
-  if (/(?:facebook\.com|fb\.watch)\//.test(u)) return { type: 'facebook', id: u, label: 'Facebook Reel' };
+  const m = u.match(/(?:youtube\.com\/(?:shorts\/|watch\?(?:[^#]*&)?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (m) return { type: 'youtube', id: m[1] };
+  if (igCode(u)) return { type: 'instagram', id: igCode(u) };
+  if (/(?:facebook\.com|fb\.watch)\//.test(u)) return { type: 'facebook', id: u };
   return null;
 }
 function renderInsights() {
@@ -1241,6 +1200,42 @@ function renderInsights() {
       <span class="ins-body"><span class="ins-t">${esc(it.title || '')}</span>${it.description ? `<span class="ins-d">${esc(it.description)}</span>` : ''}</span>
     </button>`;
   }).join('');
+}
+
+/* ═══════════════════════════════════════════
+   HERO HEADLINE — one line that types "I’m Abdo Elaraby", erases it, types "Video Editor", erases it and repeats.
+   Text only: a timer a few times a second, paused whenever the hero is off screen or the tab is hidden.
+   (Reduced-motion visitors and anyone without JavaScript simply see both lines, static.)
+═══════════════════════════════════════════ */
+function prepareTyping() {
+  const noop = { start() {} };
+  if (reduceMotion) return noop;
+  const h1 = $('#hero-title'); if (!h1) return noop;
+  const lines = [...h1.querySelectorAll('span')].map(sp => sp.textContent.trim()).filter(Boolean);
+  if (lines.length < 2) return noop;
+  const eb = $('#hero-eyebrow');
+  const pre = ((eb && eb.textContent.trim()) || 'Welcome') + ',';
+  if (eb) eb.style.display = 'none';                        /* "Welcome" now sits on the headline line */
+  h1.setAttribute('aria-label', `${pre} ${lines.join(', ')}`);   /* screen readers get the whole phrase at once */
+  h1.classList.add('is-inline');
+  h1.innerHTML = `<span class="ht-pre" aria-hidden="true">${esc(pre)}&nbsp;</span><span class="ht-cycle" aria-hidden="true"></span>`;
+  const cyc = h1.querySelector('.ht-cycle');
+
+  let heroVisible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { heroVisible = e.isIntersecting; })).observe(h1);
+  const TYPE = 50, ERASE = 26, HOLD = 1800, GAP = 260;      /* ms */
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const idle = async () => { while (document.hidden || !heroVisible) await wait(300); };
+  async function typeTo(text)    { for (let i = 1; i <= text.length; i++) { await idle(); cyc.textContent = text.slice(0, i); await wait(TYPE); } }
+  async function eraseFrom(text) { for (let i = text.length - 1; i >= 0; i--) { await idle(); cyc.textContent = text.slice(0, i); await wait(ERASE); } }
+
+  return { async start() {
+    await wait(120);
+    for (let k = 0; ; k++) {
+      const i = k % lines.length, text = lines[i];
+      await typeTo(text); await wait(HOLD); await eraseFrom(text); await wait(GAP);
+    }
+  } };
 }
 
 function render() {
